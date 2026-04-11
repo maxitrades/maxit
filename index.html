@@ -383,3 +383,29 @@
             });
             
             const balance = totalDeposits - totalWithdrawals;
+            // Dummy function to prevent crash
+function updateTransactionsList() {
+    const tbody = document.getElementById('all-transactions-body');
+    tbody.innerHTML = '';
+
+    transactions.forEach(tx => {
+        const row = `
+            <tr>
+                <td class="px-4 py-2">${tx.type}</td>
+                <td class="px-4 py-2">$${tx.amount}</td>
+                <td class="px-4 py-2">${formatDate(tx.date)}</td>
+                <td class="px-4 py-2">Completed</td>
+                <td class="px-4 py-2">-</td>
+            </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+}
+
+// Initialize app
+initializeSampleData();
+updateTransactionsList();
+showTab('dashboard');
+
+// Event listener
+transactionForm.addEventListener('submit', addTransaction);
